@@ -6,6 +6,7 @@ import subprocess, sys
 root = Path(__file__).resolve().parent
 site = root.parent
 commands = [
+    (["node", "--test", str(root / "tests/hosted-relations.test.cjs")], site),
     ([sys.executable, str(root / "tests/build-regression.py")], site),
     ([sys.executable, str(root / "tests/release-graph.py")], site),
     ([sys.executable, str(root / "tests/solitaire-announcement.py")], site),
