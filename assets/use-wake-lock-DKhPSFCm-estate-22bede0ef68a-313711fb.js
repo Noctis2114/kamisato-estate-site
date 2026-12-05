@@ -1,0 +1,1 @@
+import{i as e}from"./react-D0Ec-185.js";import{r as t}from"./wake-lock-0T61tT6s-estate-22bede0ef68a-81b74311.js";var n=e();function r(e){(0,n.useEffect)(()=>{if(e)return t().hold()},[e])}export{r as t};

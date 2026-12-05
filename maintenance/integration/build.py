@@ -1,7 +1,7 @@
 """Estate release orchestrator. See ARCHITECTURE.md for ownership and checks."""
 
 from pathlib import Path
-import argparse, json
+import argparse, json, subprocess
 from buildlib.workspace import build_workspace
 from buildlib.compatibility import patch_web_release
 from buildlib.web import install_web
@@ -35,6 +35,8 @@ def main():
     bundle = build_workspace(root, root / "preview/workspace-rain", work, dest)
     patch_web_release(args.live_dir)
     install_web(args.live_dir)
+    # Preserve old immutable chunks for open tabs; prepare the bounded patched graph.
+    subprocess.run(["node", str(work / "hosted-release.cjs"), str(args.live_dir)], check=True)
     if not args.web_only:
         report = build_portable(args.base_htm, args.portable_output, **bundle)
         (work / "build-report.json").write_text(json.dumps(report, indent=2))
